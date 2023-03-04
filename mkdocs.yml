@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://squidfunk.github.io/mkdocs-material/schema.json
+site_name: ivanovds.ru
+site_url: https://ivanovds.ru
+site_author: Dmitrii ivanovd
+site_description: >-
+  Сайт для публикации заметок в области ИТ и ИБ.
+theme:
+  logo: assets/logo.png
+  favicon: images/favicon.png
+  language: ru
+  name: material
+  features:
+    - announce.dismiss
+    - content.action.edit
+    - content.action.view
+    - content.code.annotate
+    - content.code.copy
+    #- content.tabs.link
+    - content.tooltips
+    # - header.autohide
+    #- navigation.expand
+    - navigation.footer
+    - navigation.indexes
+    #- navigation.instant
+    #- navigation.prune
+    - navigation.sections
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.top
+    - navigation.tracking
+    - search.highlight
+    - search.share
+    - search.suggest
+    - toc.follow
+    # - toc.integrate
+  palette: 
+    # Palette toggle for light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      toggle:
+        icon: material/brightness-7 
+        name: Switch to dark mode
+    # Palette toggle for dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue grey
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+# Plugins
+plugins:
+  - search:
+      separator: '[\s\-,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+nav:
+  - Главная: 
+    - 'Привет! Hello! Hola! Bonjour!': index.md
+  - Заметки:
+    - CTF:
+      - CTF: CTF/index.md
+      - Basic Pentesting : CTF/Basic_Pentesting.md
+      - Kenoby: CTF/Kenoby.md
+      - Pickle Rick: CTF/Pickle_Rick.md
+      - Steel Mountain: CTF/Steel_Mountain.md
+      - Upload Vulnerabilities: CTF/Upload_Vulnearbilities.md
+
+    - CyberSec:
+      - CyberSec: CyberSec/index.md
+      - CyberSec Frameworks:
+          - CyberSec Frameworks: CyberSec/CyberSec_Frameworks/index.md
+          - OWASP:
+            - OWASP: CyberSec/CyberSec_Frameworks/OWASP/index.md
+            - Broken Access Control: CyberSec/CyberSec_Frameworks/OWASP/Broken_Access_Control.md
+    - Linux: 
+      - Linux commands: index/Linux/Linux_commands
+      - Linux notes: index/Linux/Linux_notes
