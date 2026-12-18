@@ -1,31 +1,39 @@
 # netcat nc
 
 *****
+### Listeners для различных видов shell
 
+#### reverse shell 
+```Bash
+nc -lvnp <port-number>
+```
+!!! Warning "Важно"
+	В случае если будет использоваться порт меньше 1024 - `nc` запускать нужно через `sudo`
 
-### Listeners для различных видов shell:
+#### bind shell 
+```Bash
+nc <target-ip> <choosen-port>
+```
+*****
+### Стабилизация оболочки
+Shell полученный через `nc` является нестабильным. В нём нет автодополнения, не поддерживается интерактивность, a `ctrl + C` сразу же прервёт сессию. 
 
-1. reverse shell: **nc ``-lvnp <port-number>``** В случае если будет использоваться порт меньше 1024 - nc запускать нужно через sudo
-2. bind shell: ``nc ``**``<target-ip> <choosen-port>``**
+Для устранения описанных (и других) проблем необходимо стабилизировать оболочку.
 
+#### Через Python и модуль pty
 
-### Стабилизация оболочки:
+```Bash
+python3 -c 'import pty;pty.spawn("/bin/bash")'
+export TERM=xterm
+приостановить nc (via ctrl-z)
+stty raw -echo;fg
+```
+`stty raw -echo` отключает вводимые символы при написании. Для возврата в исходное, нужно ввести: `stty raw echo`
 
-1. Через Python и модуль pty: 
-
-**``python3 -c 'import pty;pty.spawn("/bin/bash")``'**
-**``export TERM=xterm``**
-suspend nc (via ctrl-z)
-**``stty raw -echo;fg``**`` - ``эта команда отключает вводимые символы при написании. Для отключения: **``stty raw echo``**
-enter
-	
-
-2. Через rlwrap (readline wrapper):
-
-**``sudo apt install rlwrap``**
-**``rlwrap nc -lvnp <port>``**
-suspend nc (via ctrl-z)
-**``stty raw -echo;fg``**
-enter
-
-
+#### Через rlwrap (readline wrapper)
+```Bash
+sudo apt install rlwrap
+rlwrap nc -lvnp <port>
+приостановить nc (via ctrl-z)
+stty raw -echo;fg
+```

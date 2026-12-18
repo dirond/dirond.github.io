@@ -1,9 +1,27 @@
+# mkdocs config file
+# for https://dirond.github.io/ site
+# By Dmitrii Ivanov t.me/@dirond
+
 # yaml-language-server: $schema=https://squidfunk.github.io/mkdocs-material/schema.json
-site_name: ivanovds.ru
-site_url: https://ivanovds.ru
-site_author: Dmitrii ivanovd
+site_name: dirond.github.io
+site_url: https://dirond.github.io/
+site_author: Dmitrii Ivanov
 site_description: >-
   Сайт для публикации заметок в области ИТ и ИБ.
+extra:
+  analytics:
+    provider: google
+    property: G-HVGKC2VEZ3
+  social:
+    - icon: fontawesome/brands/telegram
+      link: https://t.me/dirond
+      name: Telegram
+    - icon: fontawesome/brands/github
+      link: https://github.com/dirond
+      name: Github
+    - icon: fontawesome/regular/envelope
+      link: mailto:d@ivanovds.ru
+      name: email
 theme:
   logo: assets/logo.png
   favicon: images/favicon.png
@@ -21,9 +39,9 @@ theme:
     #- navigation.expand
     - navigation.footer
     - navigation.indexes
-    #- navigation.instant
+    - navigation.instant
     #- navigation.prune
-    - navigation.sections
+    #- navigation.sections
     - navigation.tabs
     - navigation.tabs.sticky
     - navigation.top
@@ -59,26 +77,150 @@ markdown_extensions:
   - def_list
   - footnotes
   - md_in_html
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
 nav:
   - Главная: 
-    - 'Привет! Hello! Hola! Bonjour!': index.md
-  - Заметки:
-    - CTF:
-      - CTF: CTF/index.md
-      - Basic Pentesting : CTF/Basic_Pentesting.md
-      - Kenoby: CTF/Kenoby.md
-      - Pickle Rick: CTF/Pickle_Rick.md
-      - Steel Mountain: CTF/Steel_Mountain.md
-      - Upload Vulnerabilities: CTF/Upload_Vulnearbilities.md
-
-    - CyberSec:
-      - CyberSec: CyberSec/index.md
-      - CyberSec Frameworks:
-          - CyberSec Frameworks: CyberSec/CyberSec_Frameworks/index.md
-          - OWASP:
-            - OWASP: CyberSec/CyberSec_Frameworks/OWASP/index.md
-            - Broken Access Control: CyberSec/CyberSec_Frameworks/OWASP/Broken_Access_Control.md
-            
-    - Linux: 
-      - Linux commands: index/Linux/Linux_commands
-      - Linux notes: index/Linux/Linux_notes
+    - 'dirond.github.io': index.md
+  - CyberSec:
+    - CyberSec: CyberSec/index.md
+    - Идентификация и управление доступом: CyberSec/iam.md
+    - Моделирование угроз: CyberSec/Threat_modeling.md
+    - Полезная информация: CyberSec/Useful_Information.md
+    - Полезные ссылки: CyberSec/Useful_Links.md
+    - Принципы обеспечения безопаности информации: CyberSec/SecurityPrinciples.md
+    - Сетевая безопасность и анализ сетевого трафика: CyberSec/NTA.md
+    - Термины и определения: CyberSec/Terms_and_definitions.md
+    - Управление рисками: CyberSec/risk_man.md
+    - Уязвимости: CyberSec/vulnerabilities.md
+    - Cyber kill chain: CyberSec/Cyber_Kill_Chain.md
+    - Cyber Threat Intellegence: CyberSec/threat_intel.md
+    - CyberSec specialists: CyberSec/CyberSec_specialists.md
+    - Pyramid of pain: CyberSec/pyramid_of_pain.md
+    - Security operation center: CyberSec/Security_Operation_Center_(SOC).md
+    - Unified kill chain: CyberSec/unified_kill_chain.md
+    - CyberSec Frameworks:
+      - CyberSec Frameworks: CyberSec/CyberSec_Frameworks/index.md
+      - CIS Security Controls: CyberSec/CyberSec_Frameworks/CIS_v3.md
+      - GRC: CyberSec/CyberSec_Frameworks/GRC.md
+      - NIST Cybersecurity Framework: CyberSec/CyberSec_Frameworks/nist.md
+      - MITRE. Фреймворки и сервисы: CyberSec/CyberSec_Frameworks/mitre.md
+      - OWASP:
+        - OWASP: CyberSec/CyberSec_Frameworks/OWASP/index.md
+        - Broken Access Control: CyberSec/CyberSec_Frameworks/OWASP/Broken_Access_Control.md
+        - Cryptographic failures: CyberSec/CyberSec_Frameworks/OWASP/Cryptographic_failures.md
+        - Comand Injections: CyberSec/CyberSec_Frameworks/OWASP/Injection.md
+        - SQL Injections: CyberSec/CyberSec_Frameworks/OWASP/SQLi.md
+        - Cross-Site Scripting (XSS): CyberSec/CyberSec_Frameworks/OWASP/XSS.md
+        - Insecure Design: CyberSec/CyberSec_Frameworks/OWASP/insecure_design.md
+        - Security Misconfiguration: CyberSec/CyberSec_Frameworks/OWASP/Security_Misconfiguration.md
+        - Identification and Authentication failures: CyberSec/CyberSec_Frameworks/OWASP/Broken_Authentication.md
+        - Software and Data integrity failures: CyberSec/CyberSec_Frameworks/OWASP/Insecure_Deserialization.md
+        - Server-site request forgery: CyberSec/CyberSec_Frameworks/OWASP/SSRF.md
+        - Security logging and Monitoring failures: CyberSec/CyberSec_Frameworks/OWASP/logging_and_monitoring.md
+        - XML External Entity XEE: CyberSec/CyberSec_Frameworks/OWASP/XML_External_Entity_(Security_misconfiguration).md
+    - Penetration testing:
+      - Penetration testing: CyberSec/Penetration_testing/index.md
+      - Эскалация привилегий: CyberSec/Penetration_testing/Privilege_escalation.md
+      - Reverse shell: CyberSec/Penetration_testing/Reverse_shell.md
+      - Загрузка payload: CyberSec/Penetration_testing/Upload_payload.md
+    - Безопасность web приложений:
+      - Безопасность web приложений: CyberSec/web_applications/index.md
+      - Типичные уязвимости web приложений: CyberSec/web_applications/web_vulns.md
+    - Инструменты:
+      - Инструменты: CyberSec/Tools/index.md
+      - Burp suite: CyberSec/Tools/Burp_Suite.md
+      - curl: CyberSec/Tools/curl.md
+      - Feroxbuster: CyberSec/Tools/feroxbuster.md
+      - ffuf: CyberSec/Tools/ffuf.md
+      - gobuster: CyberSec/Tools/gobuster.md
+      - hash-id: CyberSec/Tools/hash-id.md
+      - Hydra: CyberSec/Tools/Hydra.md
+      - John the ripper: CyberSec/Tools/John_the_ripper.md
+      - Metasploit: CyberSec/Tools/Metasploit.md
+      - netcat (nc): CyberSec/Tools/netcat_nc.md
+      - NetworkMiner: CyberSec/Tools/NetworkMiner.md
+      - nikto: CyberSec/Tools/nikto.md
+      - nmap: CyberSec/Tools/nmap.md
+      - osquery: CyberSec/Tools/osquery.md
+      - Rubeus: CyberSec/Tools/rubeus.md
+      - socat: CyberSec/Tools/socat.md
+      - Wireshark: CyberSec/Tools/wireshark.md
+      - WPScan: CyberSec/Tools/WPScan.md
+      - Yara: CyberSec/Tools/yara.md
+    - Сетевая безопасность:
+      - Сетевая безопасность: CyberSec/Network_security/index.md
+      - Зоны сетевой инфраструктуры: CyberSec/Network_security/network_zones.md
+      - ARP spoffing: CyberSec/Network_security/ARP_spoofing.md
+  - CTF:
+    - CTF: CTF/index.md
+    - Agent SUDO: CTF/agent_sudo.md
+    - Bounty hacker: CTF/bounty_hacker.md
+    - Attacktive Directory: CTF/attacktive_directory.md
+    - Basic Pentesting : CTF/Basic_Pentesting.md
+    - Kenoby: CTF/Kenoby.md
+    - Lazy Admin: CTF/Lazy_admin.md
+    - Mr.Robot CTF: CTF/MrRobot.md
+    - Pickle Rick: CTF/Pickle_Rick.md
+    - Root me: CTF/root_me.md
+    - Simple CTF: CTF/Simple_CTF.md
+    - Skynet: CTF/Skynet.md
+    - Steel Mountain: CTF/Steel_Mountain.md
+    - Tomghost: CTF/tomghost.md
+    - Upload Vulnerabilities: CTF/Upload_Vulnerabilities.md
+  - Linux:
+    - Linux: Linux/index.md
+    - Bash startup files: Linux/Bash_startup_files.md
+    - Working with Disks: Linux/Disks.md
+    - Kernel: Linux/Kernel.md
+    - Other necessary things: Linux/Other_necessery_things.md
+    - Processes: Linux/Processes.md
+    - Shell scripting: Linux/Shell_scripting.md
+    - Useful files and directories: Linux/Some_useful_files_and_directories.md
+    - Users: Linux/Users.md
+    - Variables: Linux/Variables.md
+    - Базовые способы защиты Linux хоста: Linux/lin_hardering.md
+    - Команды Linux: Linux/Linux_commands.md
+  - Windows:
+    - Windows: Windows/index.md
+    - Базовые способы защиты Windows: Windows/win_hardering.md
+    - Основные процессы Windows: Windows/windows_core_processes.md
+    - Active Directory:
+      - Active Directory: Windows/Active_Directory/index.md
+      - Проникновение в Active Directory: Windows/Active_Directory/breaching_ad.md
+      - Получение сведений из Active Directory: Windows/Active_Directory/adenum.md
+      - Перемещение по AD: Windows/Active_Directory/adlateral.md
+    - Alternate Data Streams: Windows/Alternate_Data_Streams.md
+    - Powershell: Windows/Powershell_commandlets.md
+    - System utilities: Windows/System_utilities.md
+    - Windows Services: Windows/Windows_Services.md
+    - Windows Users: Windows/windows_users.md
+    - Способы закрепления в Windows: Windows/Windows_persistence.md
+  - Прочее:
+    - Сервисы, протоколы, технологии: Technologies/index.md
+    - Основы криптографии: Technologies/Crypto_base.md
+    - FTP: Technologies/FTP.md
+    - Hashing: Technologies/Hashing.md
+    - IMAP: Technologies/IMAP.md
+    - Kerberos: Technologies/Kerberos.md
+    - MySQL: Technologies/MySQL.md
+    - NFS: Technologies/NFS.md
+    - NTLM: Technologies/NTLM.md
+    - POP3: Technologies/POP3.md
+    - Python: Technologies/python.md
+    - SMB: Technologies/SMB.md
+    - SMTP: Technologies/SMTP.md
+    - SQLite: Technologies/SQLite.md
+    - Telnet: Technologies/telnet.md
+    - XML: Technologies/XML.md
+  - Нормативка:
+    - Нормативка: Documents/index.md
+    - Положение Банка России 683-П: Documents/683-p.md
+    - Положение Банка России 719-П: Documents/719-p.md
+  - Disclaimer: disclaimer.md
+  - Update Log: Update_log.md
