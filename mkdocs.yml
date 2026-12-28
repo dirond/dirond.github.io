@@ -98,6 +98,7 @@ nav:
     - Термины и определения: CyberSec/Terms_and_definitions.md
     - Управление рисками: CyberSec/risk_man.md
     - Уязвимости: CyberSec/vulnerabilities.md
+    - Управление уязвимостями: CyberSec/vm.md
     - Cyber kill chain: CyberSec/Cyber_Kill_Chain.md
     - Cyber Threat Intellegence: CyberSec/threat_intel.md
     - CyberSec specialists: CyberSec/CyberSec_specialists.md
